@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- SEO -->
+  <title>MBG Linz — Makan Bareng Guyub · Pleschingersee</title>
+  <meta name="description" content="Makan Bareng Guyub (MBG) — piknik hangat komunitas Indonesia di Linz. Sabtu, 4 Juli 2026, 16.30 CEST di Pleschingersee. Good food, great friends, great memories." />
+  <meta name="author" content="Indonesian Community Linz" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bukhorizainun.github.io/mbg-linz/" />
+  <meta property="og:title" content="MBG Linz — Makan Bareng Guyub" />
+  <meta property="og:description" content="Piknik hangat komunitas Indonesia di Linz · Sabtu, 4 Juli 2026 · 16.30 CEST · Pleschingersee" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:image" content="https://bukhorizainun.github.io/mbg-linz/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MBG Linz — Makan Bareng Guyub" />
+  <meta name="twitter:description" content="Piknik hangat komunitas Indonesia di Linz · Sabtu, 4 Juli 2026 · Pleschingersee" />
+  <meta name="twitter:image" content="https://bukhorizainun.github.io/mbg-linz/assets/og-cover.jpg" />
+
+  <!-- Favicon: Indonesia flag (drawn, not emoji) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'><rect width='3' height='2' fill='%23e11d2a'/><rect width='3' height='1' y='1' fill='%23ffffff'/></svg>" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'media',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Poppins', 'system-ui', 'sans-serif'],
+            body: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            merah:  '#e11d2a',
+            hijau:  '#16a34a',
+            danau:  '#0ea5e9',
+            malam:  '#0b1220',
+          },
+          keyframes: {
+            floaty: { '0%,100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-12px)' } },
+          },
+          animation: {
+            floaty: 'floaty 4s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- AOS -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+  <!-- Local styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="font-body bg-white text-slate-800 dark:bg-malam dark:text-slate-100 antialiased overflow-x-hidden selection:bg-merah/20">
+
+  <!-- Scroll progress bar -->
+  <div id="progress" class="fixed top-0 left-0 h-1 w-0 z-[60] bg-gradient-to-r from-merah via-hijau to-danau"></div>
+
+  <!-- ================= NAVBAR ================= -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-500">
+    <nav class="mx-auto max-w-7xl px-5 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#hero" class="flex items-center gap-2 font-display font-extrabold tracking-tight text-lg">
+        <span class="id-flag" style="width:1.5em;height:1em;"></span>
+        <span>MBG <span class="text-merah">Linz</span></span>
+      </a>
+      <ul class="hidden md:flex items-center gap-7 text-sm font-medium">
+        <li><a href="#about"    class="nav-link">Acara</a></li>
+        <li><a href="#timeline" class="nav-link">Susunan</a></li>
+        <li><a href="#gallery"  class="nav-link">Galeri</a></li>
+        <li><a href="#location" class="nav-link">Lokasi</a></li>
+        <li><a href="#faq"      class="nav-link">FAQ</a></li>
+      </ul>
+      <a href="#rsvp" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-slate-900 dark:bg-white dark:text-slate-900 text-white px-4 py-2 text-sm font-semibold hover:scale-105 transition-transform">
+        Saya Datang <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </a>
+    </nav>
+  </header>
+
+  <!-- ================= HERO ================= -->
+  <section id="hero" class="relative min-h-[100svh] flex items-center justify-center overflow-hidden">
+    <!-- Real Pleschingersee photo -->
+    <img src="assets/pleschingersee.jpg" alt="Danau Pleschingersee, Linz" class="absolute inset-0 -z-30 h-full w-full object-cover" />
+
+    <!-- Animated gradient wash over the photo -->
+    <div class="hero-gradient absolute inset-0 -z-20 opacity-50 mix-blend-soft-light"></div>
+
+    <!-- Floating particles (filled by JS) -->
+    <canvas id="particles" class="absolute inset-0 -z-10 pointer-events-none"></canvas>
+
+    <!-- Legibility scrim -->
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-white/75 via-white/55 to-white/85 dark:from-malam/80 dark:via-malam/60 dark:to-malam/90"></div>
+
+    <div class="relative z-10 px-6 text-center max-w-4xl mx-auto">
+      <p data-hero class="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs sm:text-sm font-medium mb-6">
+        <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-hijau opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-hijau"></span></span>
+        Komunitas Indonesia · Linz
+      </p>
+
+      <h1 class="font-display font-black tracking-tight leading-[0.95] text-5xl sm:text-7xl lg:text-8xl mb-4">
+        <span class="id-flag mr-3"></span><span id="title" class="bg-gradient-to-r from-merah via-hijau to-danau bg-clip-text text-transparent">MBG LINZ</span>
+      </h1>
+
+      <p data-hero class="font-display font-semibold text-xl sm:text-2xl text-slate-700 dark:text-slate-200 mb-6">
+        Makan Bareng Guyub
+      </p>
+
+      <p data-hero class="font-display font-bold text-2xl sm:text-4xl leading-tight mb-8">
+        <span class="block">Good Food.</span>
+        <span class="block">Great Friends.</span>
+        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-merah to-danau">Great Memories.</span>
+      </p>
+
+      <!-- Date / time / location pills -->
+      <div data-hero class="flex flex-wrap items-center justify-center gap-3 mb-9 text-sm sm:text-base font-medium">
+        <span class="glass rounded-full px-4 py-2 inline-flex items-center gap-2"><i data-lucide="calendar-days" class="w-4 h-4 text-merah"></i> Sabtu, 4 Juli 2026</span>
+        <span class="glass rounded-full px-4 py-2 inline-flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4 text-hijau"></i> 16.30 CEST</span>
+        <span class="glass rounded-full px-4 py-2 inline-flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-danau"></i> Pleschingersee</span>
+      </div>
+
+      <!-- CTA buttons -->
+      <div data-hero class="flex flex-wrap items-center justify-center gap-3">
+        <a id="btnMaps" href="https://maps.google.com/?q=Pleschingersee,+Linz,+Austria" target="_blank" rel="noopener"
+           class="btn-primary group">
+          <i data-lucide="map" class="w-5 h-5"></i> Open Maps
+        </a>
+        <a id="btnCal" href="#" class="btn-ghost group">
+          <i data-lucide="calendar-plus" class="w-5 h-5"></i> Add to Calendar
+        </a>
+        <a href="https://chat.whatsapp.com/CzjQn2SRu7JLHxqtyNOlWM" target="_blank" rel="noopener" class="btn-wa group">
+          <i data-lucide="message-circle" class="w-5 h-5"></i> Join WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll cue -->
+    <a href="#countdown" class="absolute bottom-6 left-1/2 -translate-x-1/2 text-slate-500 dark:text-slate-300 animate-bounce">
+      <i data-lucide="chevrons-down" class="w-6 h-6"></i>
+    </a>
+  </section>
+
+  <!-- ================= COUNTDOWN ================= -->
+  <section id="countdown" class="relative py-20 sm:py-28 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+      <p data-aos="fade-up" class="text-sm font-semibold uppercase tracking-[0.2em] text-hijau mb-2">Hitung Mundur</p>
+      <h2 data-aos="fade-up" class="font-display font-extrabold text-3xl sm:text-5xl mb-10">Menuju Hari Guyub</h2>
+
+      <div class="grid grid-cols-4 gap-3 sm:gap-5 max-w-2xl mx-auto">
+        <div data-aos="zoom-in" data-aos-delay="0"   class="cd-card"><div id="cd-days"  class="cd-num">00</div><div class="cd-label">Hari</div></div>
+        <div data-aos="zoom-in" data-aos-delay="80"  class="cd-card"><div id="cd-hours" class="cd-num">00</div><div class="cd-label">Jam</div></div>
+        <div data-aos="zoom-in" data-aos-delay="160" class="cd-card"><div id="cd-mins"  class="cd-num">00</div><div class="cd-label">Menit</div></div>
+        <div data-aos="zoom-in" data-aos-delay="240" class="cd-card"><div id="cd-secs"  class="cd-num">00</div><div class="cd-label">Detik</div></div>
+      </div>
+
+      <p id="cd-done" class="hidden mt-8 text-xl font-display font-bold text-merah">Acara sedang berlangsung. Sampai jumpa di Pleschingersee!</p>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT / BENTO ================= -->
+  <section id="about" class="relative py-20 sm:py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <p data-aos="fade-up" class="text-sm font-semibold uppercase tracking-[0.2em] text-merah mb-2">Tentang Acara</p>
+        <h2 data-aos="fade-up" class="font-display font-extrabold text-3xl sm:text-5xl">Santai, Hangat, Guyub</h2>
+        <p data-aos="fade-up" class="mt-4 max-w-2xl mx-auto text-slate-500 dark:text-slate-400">Piknik sederhana di tepi danau. Bawa yang kamu suka, kita nikmati bersama.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <article data-aos="fade-up" class="bento-photo lg:col-span-2">
+          <img loading="lazy" src="assets/park-1.jpg" alt="Meja piknik di taman tepi danau" />
+          <div class="bento-overlay"></div>
+          <div class="bento-content">
+            <span class="bento-badge"><i data-lucide="utensils"></i></span>
+            <h3 class="bento-title-2">Bawa makanan favoritmu</h3>
+            <p class="bento-text-2">Masakan rumah, nasi kotak, atau apa pun andalanmu. Semua saling berbagi rasa.</p>
+          </div>
+        </article>
+
+        <article data-aos="fade-up" data-aos-delay="80" class="bento-photo">
+          <img loading="lazy" src="assets/park-3.jpg" alt="Danau tenang di antara pepohonan" />
+          <div class="bento-overlay"></div>
+          <div class="bento-content">
+            <span class="bento-badge"><i data-lucide="cup-soda"></i></span>
+            <h3 class="bento-title-2">Bawa minuman atau camilan</h3>
+            <p class="bento-text-2">Es teh, kopi, keripik — biar makin lengkap.</p>
+          </div>
+        </article>
+
+        <article data-aos="fade-up" class="bento-photo">
+          <img loading="lazy" src="assets/park-4.jpg" alt="Padang rumput hijau tepi danau" />
+          <div class="bento-overlay"></div>
+          <div class="bento-content">
+            <span class="bento-badge"><i data-lucide="grid-3x3"></i></span>
+            <h3 class="bento-title-2">Kita gelar tikar bersama</h3>
+            <p class="bento-text-2">Duduk lesehan di rumput tepi danau, santai tanpa formalitas.</p>
+          </div>
+        </article>
+
+        <article data-aos="fade-up" data-aos-delay="80" class="bento-photo lg:col-span-2">
+          <img loading="lazy" src="assets/park-2.jpg" alt="Warga berkumpul di area taman" />
+          <div class="bento-overlay"></div>
+          <div class="bento-content">
+            <span class="bento-badge"><i data-lucide="handshake"></i></span>
+            <h3 class="bento-title-2">Kenalan dengan warga Indonesia di Linz</h3>
+            <p class="bento-text-2">Mahasiswa, keluarga, pekerja — semua satu keluarga besar di perantauan.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TIMELINE ================= -->
+  <section id="timeline" class="relative py-20 sm:py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <p data-aos="fade-up" class="text-sm font-semibold uppercase tracking-[0.2em] text-danau mb-2">Susunan Acara</p>
+        <h2 data-aos="fade-up" class="font-display font-extrabold text-3xl sm:text-5xl">Alur Hari Itu</h2>
+      </div>
+
+      <div class="relative">
+        <!-- connecting line (desktop) -->
+        <div class="hidden lg:block absolute top-9 left-0 right-0 h-0.5 bg-gradient-to-r from-merah via-hijau to-danau opacity-40"></div>
+
+        <ol class="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-4">
+          <li data-aos="fade-up" class="tl-item">
+            <span class="tl-dot"><i data-lucide="door-open"></i></span>
+            <span class="tl-time">16.30</span>
+            <span class="tl-title">Datang</span>
+            <span class="tl-desc">Berkumpul & pilih tempat gelar tikar.</span>
+          </li>
+          <li data-aos="fade-up" data-aos-delay="100" class="tl-item">
+            <span class="tl-dot"><i data-lucide="utensils"></i></span>
+            <span class="tl-time">17.00</span>
+            <span class="tl-title">Makan Bersama</span>
+            <span class="tl-desc">Saling cicip masakan bawaan masing-masing.</span>
+          </li>
+          <li data-aos="fade-up" data-aos-delay="200" class="tl-item">
+            <span class="tl-dot"><i data-lucide="messages-square"></i></span>
+            <span class="tl-time">18.00</span>
+            <span class="tl-title">Ngobrol Santai</span>
+            <span class="tl-desc">Cerita, tawa, dan kenalan baru.</span>
+          </li>
+          <li data-aos="fade-up" data-aos-delay="300" class="tl-item">
+            <span class="tl-dot"><i data-lucide="camera"></i></span>
+            <span class="tl-time">Sunset</span>
+            <span class="tl-title">Foto Bersama</span>
+            <span class="tl-desc">Abadikan momen dengan latar danau senja.</span>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= GALLERY ================= -->
+  <section id="gallery" class="relative py-20 sm:py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14">
+        <p data-aos="fade-up" class="text-sm font-semibold uppercase tracking-[0.2em] text-hijau mb-2">Suasana</p>
+        <h2 data-aos="fade-up" class="font-display font-extrabold text-3xl sm:text-5xl">Bayangkan Harinya</h2>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
+        <figure data-aos="zoom-in" class="gal lg:col-span-2 lg:row-span-2">
+          <img loading="lazy" src="assets/park-3.jpg" alt="Danau Pleschingersee dari tepi rumput" />
+        </figure>
+        <figure data-aos="zoom-in" data-aos-delay="80" class="gal">
+          <img loading="lazy" src="assets/park-1.jpg" alt="Meja piknik di taman tepi danau" />
+        </figure>
+        <figure data-aos="zoom-in" data-aos-delay="160" class="gal">
+          <img loading="lazy" src="assets/park-5.jpg" alt="Pemandangan danau dan dermaga kecil" />
+        </figure>
+        <figure data-aos="zoom-in" data-aos-delay="80" class="gal">
+          <img loading="lazy" src="assets/park-2.jpg" alt="Area bermain anak dekat danau" />
+        </figure>
+        <figure data-aos="zoom-in" data-aos-delay="160" class="gal">
+          <img loading="lazy" src="assets/park-4.jpg" alt="Padang rumput hijau dan pepohonan" />
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= VIDEO ================= -->
+  <section id="video" class="relative py-20 sm:py-28 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-12">
+        <p data-aos="fade-up" class="text-sm font-semibold uppercase tracking-[0.2em] text-danau mb-2">Sekilas Danau</p>
+        <h2 data-aos="fade-up" class="font-display font-extrabold text-3xl sm:text-5xl">Setenang Ini di Sana</h2>
+        <p data-aos="fade-up" class="mt-4 max-w-xl mx-auto text-slate-500 dark:text-slate-400">Air jernih, udara segar, dan suasana yang pas buat kumpul santai.</p>
+      </div>
+
+      <div data-aos="zoom-in" class="flex justify-center">
+        <div class="glass rounded-[2rem] p-2 sm:p-3 shadow-2xl">
+          <video
+            class="w-[260px] sm:w-[300px] aspect-[9/16] rounded-[1.6rem] object-cover bg-black"
+            src="assets/mbg-video.mp4"
+            poster="assets/mbg-video-poster.jpg"
+            autoplay muted loop playsinline preload="metadata"
+            controls>
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= LOCATION ================= -->
+  <section id="location" class="relative py-20 sm:py-28 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <p data-aos="fade-up" class="text-sm font-semibold uppercase tracking-[0.2em] text-danau mb-2">Lokasi</p>
+        <h2 data-aos="fade-up" class="font-display font-extrabold text-3xl sm:text-5xl">Pleschingersee, Linz</h2>
+        <p data-aos="fade-up" class="mt-4 max-w-2xl mx-auto text-slate-500 dark:text-slate-400">Danau tenang di sisi timur laut Linz — cocok untuk piknik, berenang, dan menikmati senja.</p>
+      </div>
+
+      <div data-aos="fade-up" class="glass rounded-3xl p-2 sm:p-3 shadow-2xl overflow-hidden">
+        <iframe
+          class="w-full h-[320px] sm:h-[440px] rounded-2xl border-0"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Pleschingersee,Linz,Austria&output=embed"
+          title="Peta Pleschingersee">
+        </iframe>
+      </div>
+
+      <div class="text-center mt-8">
+        <a href="https://maps.google.com/?q=Pleschingersee,+Linz,+Austria" target="_blank" rel="noopener" class="btn-primary text-base">
+          <i data-lucide="navigation" class="w-5 h-5"></i> Open Google Maps
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq" class="relative py-20 sm:py-28 px-6">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-14">
+        <p data-aos="fade-up" class="text-sm font-semibold uppercase tracking-[0.2em] text-merah mb-2">FAQ</p>
+        <h2 data-aos="fade-up" class="font-display font-extrabold text-3xl sm:text-5xl">Pertanyaan Umum</h2>
+      </div>
+
+      <div class="space-y-4">
+        <div data-aos="fade-up" class="faq">
+          <button class="faq-q"><span>Apakah harus daftar?</span><i data-lucide="plus" class="faq-icon w-5 h-5"></i></button>
+          <div class="faq-a"><p>Tidak. Semua warga Indonesia dipersilakan hadir.</p></div>
+        </div>
+        <div data-aos="fade-up" class="faq">
+          <button class="faq-q"><span>Apakah boleh membawa keluarga?</span><i data-lucide="plus" class="faq-icon w-5 h-5"></i></button>
+          <div class="faq-a"><p>Ya, tentu. Ajak pasangan dan anak-anak untuk seru bareng.</p></div>
+        </div>
+        <div data-aos="fade-up" class="faq">
+          <button class="faq-q"><span>Apakah boleh membawa teman?</span><i data-lucide="plus" class="faq-icon w-5 h-5"></i></button>
+          <div class="faq-a"><p>Tentu. Makin ramai, makin guyub.</p></div>
+        </div>
+        <div data-aos="fade-up" class="faq">
+          <button class="faq-q"><span>Apakah harus memasak?</span><i data-lucide="plus" class="faq-icon w-5 h-5"></i></button>
+          <div class="faq-a"><p>Tidak. Boleh membeli makanan atau membawa camilan siap saji.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RSVP / CONFETTI CTA ================= -->
+  <section id="rsvp" class="relative py-20 sm:py-28 px-6">
+    <div data-aos="zoom-in" class="max-w-3xl mx-auto text-center glass rounded-3xl px-6 py-14 sm:py-16 shadow-2xl">
+      <h2 class="font-display font-extrabold text-3xl sm:text-5xl mb-4">Datang, yuk!</h2>
+      <p class="text-slate-500 dark:text-slate-300 mb-8 max-w-lg mx-auto">Satu tikar, satu rasa, satu keluarga Indonesia di Linz. Tekan tombol dan sampai jumpa di danau.</p>
+      <button id="btnRsvp" class="btn-primary text-lg px-8 py-4">
+        <i data-lucide="party-popper" class="w-6 h-6"></i> Saya Datang!
+      </button>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="relative pt-16 pb-10 px-6 border-t border-slate-200/60 dark:border-white/10">
+    <div class="max-w-3xl mx-auto text-center">
+      <blockquote class="font-display font-semibold text-xl sm:text-2xl leading-relaxed mb-8">
+        <span class="text-4xl text-merah/40 leading-none">“</span>
+        Bersama, makanan sederhana terasa lebih istimewa.
+        <span class="text-4xl text-merah/40 leading-none">”</span>
+      </blockquote>
+
+      <div class="flex items-center justify-center gap-4 mb-6 text-slate-400">
+        <span class="id-flag" style="width:2rem;height:1.35rem;"></span>
+        <span class="h-4 w-px bg-slate-300 dark:bg-white/20"></span>
+        <span class="font-display font-bold text-slate-700 dark:text-slate-200">MBG Linz</span>
+      </div>
+
+      <p class="text-sm text-slate-500 dark:text-slate-400 inline-flex items-center gap-1.5">
+        Dibuat oleh <i data-lucide="heart" class="w-4 h-4 text-merah fill-merah"></i> Indonesian Community Linz
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp button -->
+  <a href="https://chat.whatsapp.com/CzjQn2SRu7JLHxqtyNOlWM" target="_blank" rel="noopener"
+     class="fixed bottom-5 right-5 z-40 grid place-items-center h-14 w-14 rounded-full bg-hijau text-white shadow-lg shadow-hijau/40 animate-floaty hover:scale-110 transition-transform"
+     aria-label="Join WhatsApp">
+    <i data-lucide="message-circle" class="w-6 h-6"></i>
+  </a>
+
+  <!-- Back to top -->
+  <button id="toTop" aria-label="Back to top"
+    class="fixed bottom-24 right-5 z-40 grid place-items-center h-11 w-11 rounded-full glass shadow-lg opacity-0 translate-y-4 pointer-events-none transition-all">
+    <i data-lucide="arrow-up" class="w-5 h-5"></i>
+  </button>
+
+  <!-- ================= SCRIPTS ================= -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

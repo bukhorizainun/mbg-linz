@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>OG Card MBG Linz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root{ --merah:#e11d2a; --hijau:#16a34a; --danau:#0ea5e9; --ink:#0f172a; --muted:#64748b; }
+    *{ box-sizing:border-box; margin:0; padding:0; }
+    body{ background:#e2e8f0; display:flex; justify-content:center; padding:20px; font-family:'Inter',sans-serif; }
+    #og{ width:1200px; height:630px; position:relative; overflow:hidden; display:flex;
+      background:linear-gradient(150deg,#ffffff 0%,#f6fbff 55%,#f2fff6 100%); color:var(--ink); }
+    svg{ stroke-width:1.7; }
+
+    .left{ flex:1 1 56%; padding:64px 56px; display:flex; flex-direction:column; justify-content:center; position:relative; z-index:1; }
+    .eyebrow{ display:flex; align-items:center; gap:14px; }
+    .flag{ width:50px; height:34px; border-radius:6px; overflow:hidden; box-shadow:0 5px 12px rgba(15,23,42,.16);
+      background:linear-gradient(var(--merah) 0 50%, #fff 50% 100%); }
+    .eyebrow .l{ font-family:'Poppins'; font-weight:600; font-size:20px; letter-spacing:.2em;
+      text-transform:uppercase; color:var(--muted); }
+    .wordmark{ font-family:'Poppins'; font-weight:900; font-size:104px; line-height:.9; margin-top:20px;
+      background:linear-gradient(115deg,var(--merah),var(--hijau) 55%,var(--danau));
+      -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .sub{ font-family:'Poppins'; font-weight:600; font-size:36px; color:#334155; margin-top:4px; }
+    .meta{ margin-top:30px; display:flex; flex-wrap:wrap; gap:14px; }
+    .chip{ display:inline-flex; align-items:center; gap:10px; background:rgba(255,255,255,.7);
+      border:1px solid rgba(15,23,42,.07); border-radius:999px; padding:12px 20px;
+      font-weight:600; font-size:23px; color:#1e293b; box-shadow:0 8px 20px rgba(15,23,42,.05); }
+    .chip svg{ width:24px; height:24px; }
+    .chip.a svg{ color:var(--merah); } .chip.b svg{ color:var(--hijau); } .chip.c svg{ color:var(--danau); }
+    .tap{ margin-top:28px; display:inline-flex; align-items:center; gap:12px;
+      font-weight:700; font-size:24px; color:#0b3a29; }
+    .tap svg{ width:26px; height:26px; }
+
+    .right{ flex:1 1 44%; position:relative; }
+    .right img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    .right::after{ content:""; position:absolute; inset:0;
+      background:linear-gradient(90deg, #f2fff6 0%, rgba(242,255,246,0) 22%); }
+  </style>
+</head>
+<body>
+  <div id="og">
+    <div class="left">
+      <div class="eyebrow"><div class="flag"></div><div class="l">Komunitas Indonesia · Linz</div></div>
+      <div class="wordmark">MBG&nbsp;Linz</div>
+      <div class="sub">Makan Bareng Guyub</div>
+      <div class="meta">
+        <span class="chip a"><i data-lucide="calendar-days"></i> Sabtu, 4 Juli 2026</span>
+        <span class="chip b"><i data-lucide="clock"></i> 16.30 CEST</span>
+        <span class="chip c"><i data-lucide="map-pin"></i> Pleschingersee</span>
+      </div>
+      <div class="tap"><i data-lucide="hand-pointer"></i> Ketuk untuk info lengkap</div>
+    </div>
+    <div class="right"><img src="assets/pleschingersee.jpg" alt="Pleschingersee, Linz" /></div>
+  </div>
+  <script>if (window.lucide) lucide.createIcons();</script>
+</body>
+</html>
