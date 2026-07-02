@@ -18,7 +18,7 @@
     #poster{
       width:1080px; height:1350px; position:relative; overflow:hidden;
       background:linear-gradient(165deg,#ffffff 0%,#f7fbff 45%,#f3fbf6 100%);
-      color:var(--ink); padding:62px 68px 50px;
+      color:var(--ink); padding:52px 68px 44px;
       display:flex; flex-direction:column;
     }
     #poster::before{ content:""; position:absolute; inset:0; pointer-events:none;
@@ -37,13 +37,13 @@
     .eyebrow .label{ font-family:'Poppins'; font-weight:600; font-size:24px; letter-spacing:.22em;
       text-transform:uppercase; color:var(--muted); }
 
-    .wordmark{ font-family:'Poppins'; font-weight:900; font-size:118px; line-height:.9; margin-top:20px;
+    .wordmark{ font-family:'Poppins'; font-weight:900; font-size:118px; line-height:.9; margin-top:14px;
       background:linear-gradient(115deg,var(--merah),var(--hijau) 55%,var(--danau));
       -webkit-background-clip:text; background-clip:text; color:transparent; }
     .subbrand{ font-family:'Poppins'; font-weight:600; font-size:42px; color:#334155; margin-top:4px; }
 
     /* photo */
-    .photo{ margin-top:28px; position:relative; height:312px; flex:0 0 auto; border-radius:28px; overflow:hidden;
+    .photo{ margin-top:22px; position:relative; height:250px; flex:0 0 auto; border-radius:28px; overflow:hidden;
       box-shadow:0 24px 48px rgba(15,23,42,.20); }
     .photo img{ width:100%; height:100%; object-fit:cover; display:block; }
     .photo .cap{ position:absolute; left:24px; bottom:24px;
@@ -53,7 +53,7 @@
     .photo .cap svg{ width:26px; height:26px; color:var(--merah); }
 
     /* info band */
-    .info{ margin-top:32px; flex:0 0 auto; display:grid; grid-template-columns:1fr 1fr 1fr; }
+    .info{ margin-top:24px; flex:0 0 auto; display:grid; grid-template-columns:1fr 1fr 1fr; }
     .info .cell{ text-align:center; padding:0 18px; position:relative; }
     .info .cell + .cell::before{ content:""; position:absolute; left:0; top:8px; bottom:8px; width:1px;
       background:rgba(15,23,42,.10); }
@@ -64,11 +64,11 @@
     .info .v{ font-family:'Poppins'; font-weight:800; font-size:33px; color:var(--ink); margin-top:6px; line-height:1.15; }
 
     /* essentials */
-    .ess{ margin-top:30px; flex:0 0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
+    .ess{ margin-top:22px; flex:0 0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:22px; }
     .ess .item{ text-align:center; }
-    .ess .badge{ width:82px; height:82px; margin:0 auto; border-radius:22px; display:grid; place-items:center;
+    .ess .badge{ width:74px; height:74px; margin:0 auto; border-radius:20px; display:grid; place-items:center;
       background:#fff; border:1px solid rgba(15,23,42,.07); box-shadow:0 12px 26px rgba(15,23,42,.07); }
-    .ess .badge svg{ width:40px; height:40px; }
+    .ess .badge svg{ width:38px; height:38px; }
     .ess .item:nth-child(1) .badge svg{ color:var(--merah); }
     .ess .item:nth-child(2) .badge svg{ color:var(--danau); }
     .ess .item:nth-child(3) .badge svg{ color:var(--hijau); }
@@ -78,14 +78,14 @@
     /* QR cta */
     .cta{ margin-top:auto; flex:0 0 auto; display:flex; align-items:center; gap:32px;
       background:linear-gradient(120deg,#0e2a1b,#0b3a29); color:#fff;
-      border-radius:28px; padding:32px 38px; box-shadow:0 24px 46px rgba(11,58,41,.34); }
-    #qrbox{ background:#fff; border-radius:20px; padding:18px; line-height:0; flex:0 0 auto; }
-    #qrbox img, #qrbox canvas{ display:block; width:216px; height:216px; }
+      border-radius:28px; padding:28px 36px; box-shadow:0 24px 46px rgba(11,58,41,.34); }
+    #qrbox{ background:#fff; border-radius:20px; padding:16px; line-height:0; flex:0 0 auto; }
+    #qrbox img, #qrbox canvas{ display:block; width:196px; height:196px; }
     .cta .h{ font-family:'Poppins'; font-weight:800; font-size:42px; line-height:1.05; }
     .cta .p{ font-size:26px; color:#cdeede; margin-top:12px; line-height:1.42; }
 
     /* footer */
-    .foot{ margin-top:24px; flex:0 0 auto; text-align:center; }
+    .foot{ margin-top:18px; flex:0 0 auto; text-align:center; }
     .foot .q{ font-family:'Poppins'; font-weight:600; font-size:31px; color:#334155; }
     .foot .by{ margin-top:10px; font-size:23px; color:var(--muted);
       display:flex; align-items:center; justify-content:center; gap:8px; }
